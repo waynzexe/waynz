@@ -1,9 +1,17 @@
 *{margin:0;box-sizing:border-box}
 html,body{height:100%;background:#000;overflow:hidden}
 #fx{position:fixed;inset:0;width:100%;height:100%}
-main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;pointer-events:none}
-.pfp{width:120px;height:120px;border-radius:50%;object-fit:cover;border:2px solid #fff;
+main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;pointer-events:none}
+.pfp{width:200px;height:200px;border-radius:50%;object-fit:cover;border:2px solid #fff;
   box-shadow:0 0 8px #fff,0 0 22px rgba(255,255,255,.6),0 0 45px rgba(255,255,255,.35)}
-h1{font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:3.4rem;color:#fff;letter-spacing:1px;
+h1{font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-weight:700;font-size:6rem;color:#fff;letter-spacing:1px;
   text-shadow:0 0 6px #fff,0 0 18px rgba(255,255,255,.8),0 0 40px rgba(255,255,255,.5),0 0 80px rgba(255,255,255,.3)}
-@media(max-width:480px){h1{font-size:2.6rem}.pfp{width:100px;height:100px}}
+@media(max-width:480px){h1{font-size:3.8rem}.pfp{width:150px;height:150px}}
+
+/* video arka plan */
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:0} /* 0.55 = karartma, 0 yaparsan video tam parlak olur */
+#fx{z-index:1}
+#enter{position:fixed;inset:0;z-index:5;background:#000;display:flex;align-items:center;justify-content:center;color:#fff;cursor:pointer;font-family:"Poppins","Segoe UI",system-ui,sans-serif;text-shadow:0 0 8px #fff,0 0 20px rgba(255,255,255,.6);transition:opacity .7s}
+#enter.hide{opacity:0;pointer-events:none}
+#mute{position:fixed;top:20px;left:24px;z-index:3;background:none;border:0;font-size:1.6rem;cursor:pointer;filter:drop-shadow(0 0 6px #fff)}

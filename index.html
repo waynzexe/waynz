@@ -8,11 +8,26 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<!-- Arka plan videosu (sessiz, döngülü). Müzik ayrı mp3'ten çalar. -->
+<video id="bg" autoplay muted loop playsinline>
+  <source src="assets/background.mp4" type="video/mp4">
+</video>
+<div id="shade"></div>
+
 <canvas id="fx"></canvas>
+
 <main>
   <img class="pfp" src="assets/avatar.jpg" alt="waynz">
   <h1>waynz</h1>
 </main>
+
+<button id="mute" aria-label="Sesi aç/kapat" hidden>🔊</button>
+<audio id="music" src="assets/music.mp3" loop preload="auto"></audio>
+
+<!-- Tarayıcılar sesi otomatik başlatmaz: tıklayınca müzik başlar -->
+<div id="enter"><span>devam etmek için tıkla</span></div>
+
 <script src="script.js"></script>
 </body>
 </html>
