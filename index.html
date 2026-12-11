@@ -9,25 +9,48 @@
 </head>
 <body>
 
-<!-- Arka plan videosu (sessiz, döngülü). Müzik ayrı mp3'ten çalar. -->
-<video id="bg" autoplay muted loop playsinline>
-  <source src="assets/background.mp4" type="video/mp4">
-</video>
+<video id="bg" autoplay muted loop playsinline><source src="assets/background.mp4" type="video/mp4"></video>
 <div id="shade"></div>
 
-<canvas id="fx"></canvas>
-
-<main>
-  <img class="pfp" src="assets/avatar.jpg" alt="waynz">
-  <h1>waynz</h1>
-</main>
-
-<button id="mute" aria-label="Sesi aç/kapat" hidden>🔊</button>
-<audio id="music" src="assets/music.mp3" loop preload="auto"></audio>
-
-<!-- Tarayıcılar sesi otomatik başlatmaz: tıklayınca müzik başlar -->
+<!-- Giriş ekranı: tarayıcılar müziği otomatik çaldırmaz, tıklayınca başlar -->
 <div id="enter"><span>devam etmek için tıkla</span></div>
 
+<button id="mute" aria-label="Sesi aç/kapat">
+  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path id="mute-icon" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+</button>
+
+<main>
+  <h1 id="name">waynz</h1>
+
+  <!-- Kullanıcı adı kartı -->
+  <section class="card" id="usercard">
+    <img class="u-avatar" src="assets/avatar.jpg" alt="">
+    <div class="u-name" id="u-name">wâynz</div>
+  </section>
+
+  <nav id="socials"></nav>
+
+  <div id="views" title="Görüntülenme">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 5C7 5 2.7 8.1 1 12.5 2.7 16.9 7 20 12 20s9.3-3.100 11-7.500C21.300 8.100 17 5 12 5zm0 12.500a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+    <span id="view-count">–</span>
+  </div>
+
+  <!-- Müzik çalar -->
+  <section id="player">
+    <img id="p-cover" src="assets/cover.jpg" alt="">
+    <span id="p-cur">0:00</span>
+    <input id="p-bar" type="range" min="0" max="100" value="0" step="0.1" aria-label="İlerleme">
+    <span id="p-dur">0:00</span>
+    <div class="ctrls">
+      <button id="p-prev" aria-label="Önceki">⏮</button>
+      <button id="p-play" aria-label="Oynat/Duraklat">⏸</button>
+      <button id="p-next" aria-label="Sonraki">⏭</button>
+    </div>
+  </section>
+</main>
+
+<audio id="audio" preload="auto"></audio>
+<script src="config.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
