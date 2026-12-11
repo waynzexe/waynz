@@ -4,9 +4,6 @@ const CONFIG = {
 
 
   // Sosyal linkler: icon = telegram | youtube | tiktok | instagram | discord | github | x
-  // Kartta görünecek kullanıcı adı
-  cardName: "wâynz",
-
   socials: [
     { icon: "telegram", url: "https://t.me/w4ynz" },
     { icon: "youtube",  url: "https://www.youtube.com/@waynz22" },
@@ -15,8 +12,8 @@ const CONFIG = {
 
   // Şarkılar: dosyaları assets/ klasörüne koy
   tracks: [
-    { src: "assets/song1.mp3", cover: "assets/cover.jpg" }
-    // { src: "assets/song2.mp3", cover: "assets/cover2.jpg" }
+    { src: "assets/music.mp3" }
+    // { src: "assets/song2.mp3" }
   ],
 
   volume: 0.5,

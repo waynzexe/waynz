@@ -17,7 +17,6 @@ CONFIG.socials.forEach(s=>{
   a.innerHTML=ICONS[s.icon]||"";$("socials").appendChild(a);
 });
 
-$("u-name").textContent=CONFIG.cardName;
 
 /* ---- Görüntülenme sayacı ---- */
 (async()=>{
@@ -34,10 +33,10 @@ const audio=$("audio");let i=0;
 const fmt=t=>isFinite(t)?Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0"):"0:00";
 function load(n){
   i=(n+CONFIG.tracks.length)%CONFIG.tracks.length;
-  audio.src=CONFIG.tracks[i].src;$("p-cover").src=CONFIG.tracks[i].cover;
+  audio.src=CONFIG.tracks[i].src;
 }
 audio.volume=CONFIG.volume;load(0);
-audio.onloadedmetadata=()=>$("p-dur").textContent=fmt(audio.duration);
+audio.ondurationchange=audio.onloadedmetadata=()=>$("p-dur").textContent=fmt(audio.duration);
 audio.ontimeupdate=()=>{$("p-cur").textContent=fmt(audio.currentTime);$("p-bar").value=audio.currentTime/audio.duration*100||0};
 audio.onended=()=>{load(i+1);audio.play()};
 audio.onplay=()=>$("p-play").textContent="⏸";

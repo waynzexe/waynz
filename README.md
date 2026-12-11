@@ -1,6 +1,6 @@
 # waynz bio sayfası
 
-Kurulum (GitHub Pages). Dosyalar: assets/avatar.jpg, cover.jpg (oynatıcı fotosu), background.mp4, song1.mp3:
+Kurulum (GitHub Pages). Dosyalar: assets/avatar.jpg, background.mp4, music.mp3:
 1. `config.js` dosyasını aç, Discord ID'ni, linklerini ve şarkı yollarını düzenle.
 2. `assets/` klasörüne şunları koy: `avatar.jpg`, `cover.jpg`, `song1.mp3`.
 3. Bu klasörün içindekileri GitHub'da yeni bir repoya yükle.
