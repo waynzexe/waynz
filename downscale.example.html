@@ -1,0 +1,41 @@
+<input id="source" type="file" accept="video/*" />
+<button id="start">Downscale</button>
+<button id="cancel" disabled>Cancel</button>
+<progress id="progress" max="100" value="0"></progress>
+<p id="message" role="status"></p>
+<a id="result" hidden>Download MP4</a>
+<p>Prototype: processing time depends on the device. Uses local software encoding if native encoding is unavailable.
+Up to 4K and 10 minutes; preserves source FPS including 60 / 120. No device-based file-size cap; large files can exhaust browser memory.</p>
+<p>Powered by <a href="https://compressbase.com/">CompressBase</a></p>
+<script type="module">
+import { downscaleVideo } from 'https://compressbase.com/method-api/downscale.mjs';
+const $ = id => document.getElementById(id);
+let controller, downloadUrl;
+$('cancel').onclick = () => controller?.abort();
+$('start').onclick = async () => {
+  const file = $('source').files[0];
+  if (!file) return;
+  controller = new AbortController();
+  $('start').disabled = true; $('cancel').disabled = false;
+  $('result').hidden = true; $('progress').value = 0;
+  const onStatus = text => { $('message').textContent = text; };
+  try {
+    // Video and audio stay on this device.
+    const mp4 = await downscaleVideo(file, {
+      signal: controller.signal, onStatus,
+      onProgress: fraction => { $('progress').value = fraction * 95; }
+    });
+    controller.signal.throwIfAborted();
+    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    downloadUrl = URL.createObjectURL(mp4);
+    $('result').href = downloadUrl;
+    $('result').download = 'compressbase_1080p.mp4';
+    $('result').hidden = false; $('progress').value = 100;
+    onStatus('Ready to download.');
+  } catch (error) {
+    onStatus(error.message || 'Processing stopped.');
+  } finally {
+    $('start').disabled = false; $('cancel').disabled = true;
+  }
+};
+</script>

@@ -1,0 +1,39 @@
+<input id="video" type="file" accept="video/mp4" />
+<label for="method">Quality + FPS method</label>
+<select id="method">
+  <option value="editing-news" selected>Editing News — Better (OBX)</option>
+  <option value="zilem">Nova — Beta (Patchbox)</option>
+</select>
+<button id="process">Process video</button>
+<p id="status" role="status"></p>
+<a id="download" hidden>Download video</a>
+<p>Powered by <a href="https://compressbase.com/">CompressBase</a></p>
+<script type="module">
+import { patchVideo } from 'https://compressbase.com/method-api/client.mjs';
+const get = id => document.getElementById(id);
+let outputUrl;
+get('process').onclick = async () => {
+  const file = get('video').files[0];
+  if (!file) return;
+  get('process').disabled = true;
+  get('download').hidden = true;
+  try {
+    get('status').textContent = 'Processing on your device…';
+    const result = await patchVideo(file, {
+      postingDevice: get('method').value,
+      assetsBaseURL: 'https://compressbase.com',
+      onStatus: message => { get('status').textContent = message; }
+    });
+    if (outputUrl) URL.revokeObjectURL(outputUrl);
+    outputUrl = URL.createObjectURL(result);
+    get('download').href = outputUrl;
+    get('download').download = file.name.replace(/\.mp4$/i, '') + '_quality_fps.mp4';
+    get('download').hidden = false;
+    get('status').textContent = 'Ready. Your video stayed on this device.';
+  } catch (error) {
+    get('status').textContent = error.message || 'Processing failed.';
+  } finally {
+    get('process').disabled = false;
+  }
+};
+</script>

@@ -1,10 +1,24 @@
-# waynz bio sayfası
+# Video Atölyesi
 
-Kurulum (GitHub Pages). Dosyalar: assets/avatar.jpg, background.mp4, music.mp3:
-1. `config.js` dosyasını aç, Discord ID'ni, linklerini ve şarkı yollarını düzenle.
-2. `assets/` klasörüne şunları koy: `avatar.jpg`, `cover.jpg`, `song1.mp3`.
-3. Bu klasörün içindekileri GitHub'da yeni bir repoya yükle.
-4. Repo > Settings > Pages > Branch: `main` / `(root)` > Save.
-5. Birkaç dakika sonra `https://KULLANICIADIN.github.io/REPOADI/` adresinde yayında.
+Tarayıcıda çalışan iki video aracı (CompressBase altyapısı):
+- **Kalite ve FPS** – `patchVideo` (js/quality.js)
+- **1080p'ye küçült** – `downscaleVideo` (js/downscale.js)
 
-Discord kartı için: https://discord.gg/lanyard sunucusuna katıl (kartın çalışması için şart).
+## Klasörler
+- `index.html` – sayfa
+- `css/style.css` – tasarım
+- `js/` – main.js, tabs.js, loader.js, quality.js, downscale.js, util.js
+- `assets/` – favicon
+- `api/` – CompressBase'den aldığımız orijinal örnekler + Python betiği (siteye dahil değil)
+
+## Çalıştırma
+ES modülleri kullanıldığı için `index.html`'e çift tıklama çalışmaz. Yerelde denemek için klasörde:
+
+    python3 -m http.server 8000
+
+ve tarayıcıda http://localhost:8000 aç. Yayınlamak için klasörü Netlify, GitHub Pages
+veya kendi hosting'ine olduğu gibi yükle.
+
+## Not
+`api/compress_under_20mb.py` bilgisayarında çalışan bir FFmpeg betiğidir
+(Python 3.10+, ffmpeg, ffprobe gerekir). Web sitesinin parçası değildir.

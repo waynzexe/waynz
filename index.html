@@ -1,50 +1,63 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>waynz</title>
-<link rel="icon" href="assets/avatar.jpg">
-<link rel="stylesheet" href="style.css">
+<title>Video Atölyesi</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<main class="wrap">
+  <h1>Video Atölyesi</h1>
+  <p class="lead">Videonu seç, işle, indir. Her şey tarayıcında çalışır; videon cihazından çıkmaz.</p>
 
-<video id="bg" autoplay muted loop playsinline><source src="assets/background.mp4" type="video/mp4"></video>
-<div id="shade"></div>
-
-<!-- Giriş ekranı: tarayıcılar müziği otomatik çaldırmaz, tıklayınca başlar -->
-<div id="enter"><span>devam etmek için tıkla</span></div>
-
-<button id="mute" aria-label="Sesi aç/kapat">
-  <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path id="mute-icon" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
-</button>
-
-<main>
-  <img class="pfp" src="assets/avatar.jpg" alt="waynz">
-  <h1 id="name">waynz</h1>
-
-  <nav id="socials"></nav>
-
-  <div id="views" title="Görüntülenme">
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 5C7 5 2.7 8.1 1 12.5 2.7 16.9 7 20 12 20s9.3-3.100 11-7.500C21.300 8.100 17 5 12 5zm0 12.500a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
-    <span id="view-count">–</span>
+  <div class="tabs" role="tablist" aria-label="Araçlar">
+    <button class="tab" role="tab" id="t-quality" aria-controls="p-quality" aria-selected="true">Kalite ve FPS</button>
+    <button class="tab" role="tab" id="t-down" aria-controls="p-down" aria-selected="false" tabindex="-1">1080p’ye küçült</button>
   </div>
 
-  <!-- Müzik çalar -->
-  <section id="player">
-    <span id="p-cur">0:00</span>
-    <input id="p-bar" type="range" min="0" max="100" value="0" step="0.1" aria-label="İlerleme">
-    <span id="p-dur">0:00</span>
-    <div class="ctrls">
-      <button id="p-prev" aria-label="Önceki">⏮</button>
-      <button id="p-play" aria-label="Oynat/Duraklat">⏸</button>
-      <button id="p-next" aria-label="Sonraki">⏭</button>
+  <section class="panel" role="tabpanel" id="p-quality" aria-labelledby="t-quality">
+    <h2>Kalite ve FPS</h2>
+    <p class="desc">MP4 videonu seçtiğin yönteme göre işler ve yeni bir MP4 olarak indirmeni sağlar.</p>
+    <div class="field">
+      <label for="video">MP4 dosyası</label>
+      <input id="video" type="file" accept="video/mp4">
     </div>
+    <div class="field">
+      <label for="method">Yöntem</label>
+      <select id="method">
+        <option value="editing-news" selected>Editing News — Daha iyi (OBX)</option>
+        <option value="zilem">Nova — Beta (Patchbox)</option>
+      </select>
+    </div>
+    <button class="go" id="process">Videoyu işle</button>
+    <p class="status" id="status" role="status" style="margin-top:16px"></p>
+    <a class="dl" id="download" hidden>Videoyu indir</a>
   </section>
-</main>
 
-<audio id="audio" preload="auto"></audio>
-<script src="config.js"></script>
-<script src="script.js"></script>
+  <section class="panel" role="tabpanel" id="p-down" aria-labelledby="t-down" hidden>
+    <h2>1080p’ye küçült</h2>
+    <p class="desc">4K’ya kadar videoları 1080p’ye indirir. Kaynak FPS değeri (60 ve 120 dahil) korunur.</p>
+    <div class="field">
+      <label for="source">Video dosyası</label>
+      <input id="source" type="file" accept="video/*">
+    </div>
+    <div class="row">
+      <button class="go" id="start">Küçült</button>
+      <button class="stop" id="cancel" disabled>İptal</button>
+    </div>
+    <div class="ruler" aria-hidden="true"><i id="bar"></i></div>
+    <p class="status" id="message" role="status"></p>
+    <a class="dl" id="result" hidden>MP4’ü indir</a>
+    <p class="note">En fazla 4K ve 10 dakika. İşlem süresi cihazına bağlıdır. Çok büyük dosyalar tarayıcı belleğini doldurabilir.</p>
+  </section>
+
+  <footer>Altyapı: <a href="https://compressbase.com/">CompressBase</a></footer>
+</main>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
