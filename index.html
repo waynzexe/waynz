@@ -1,125 +1,32 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bot paneli</title>
-<style>
-:root{--bg:#14161c;--panel:#1d2029;--line:#2c3040;--text:#e8eaf0;--mut:#8b90a3;--acc:#5b8def;--ok:#3ecf8e;--bad:#ef5b5b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
-main{max-width:640px;margin:0 auto;padding:24px 16px 64px}
-h1{font-size:1.6rem;margin:0 0 4px}
-p.sub{color:var(--mut);margin:0 0 24px}
-section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
-h2{font-size:1rem;margin:0 0 12px}
-input,select,button{font:inherit;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:9px 12px}
-button{background:var(--acc);border-color:var(--acc);color:#fff;cursor:pointer}
-button.ghost{background:transparent;color:var(--text);border-color:var(--line)}
-button.bad{background:transparent;color:var(--bad);border-color:var(--bad);padding:4px 10px}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row input{flex:1;min-width:140px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-right:8px}
-.dot.on{background:var(--ok)}
-ul{list-style:none;margin:12px 0 0;padding:0}
-li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-li small{color:var(--mut);margin-left:8px}
-#msg{min-height:1.4em;color:var(--mut)}
-#msg.err{color:var(--bad)}
-.hidden{display:none}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Seni seviyorum — dönen 3D kalp</title>
+  <meta name="description" content="Dünyanın 29 dilinde 'seni seviyorum' yazan kelimelerden oluşan, dönen 3D bir kalp.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Seni seviyorum — dönen 3D kalp">
+  <meta property="og:description" content="29 dilde 'seni seviyorum' kelimelerinden oluşan dönen 3D kalp.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <h1>Bot paneli</h1>
-  <p class="sub">Botu aç/kapat, sunucuna kanal ekle.</p>
+  <canvas id="stage" role="img" aria-label="29 dilde 'seni seviyorum' yazan kelimelerden oluşan, kendi etrafında dönen pembe 3D kalp"></canvas>
 
-  <section id="login">
-    <h2>Giriş</h2>
-    <div class="row">
-      <input id="pw" type="password" placeholder="Panel şifresi" autocomplete="current-password">
-      <button id="loginBtn">Giriş yap</button>
-    </div>
-  </section>
+  <p id="hint" class="hint"><span class="fine">sürükle: döndür &nbsp; boşluk: durdur &nbsp; R: başa sar &nbsp; F: tam ekran &nbsp; H: bilgi</span><span class="coarse">sürükle: döndür &nbsp; çift dokun: tam ekran</span></p>
 
-  <div id="app" class="hidden">
-    <section>
-      <h2>Bot durumu</h2>
-      <p><span class="dot" id="dot"></span><span id="state">Kapalı</span></p>
-      <div class="row">
-        <button id="startBtn">Botu başlat</button>
-        <button id="stopBtn" class="ghost">Botu durdur</button>
-      </div>
-    </section>
-
-    <section>
-      <h2>Kanal ekle</h2>
-      <div class="row">
-        <input id="chName" placeholder="Kanal adı (örn. duyurular)">
-        <select id="chType"><option value="yazı">Yazı</option><option value="ses">Ses</option></select>
-        <button id="addBtn">Kanal ekle</button>
-      </div>
-    </section>
-
-    <section>
-      <h2>Kanallar</h2>
-      <button class="ghost" id="refBtn">Listeyi yenile</button>
-      <ul id="list"></ul>
-    </section>
+  <div id="hud" class="hud" aria-hidden="true">
+    <div class="name"></div>
+    <div class="rot dim"></div>
+    <div class="lang dim"></div>
   </div>
-  <p id="msg" role="status"></p>
-</main>
-<script>
-const $ = id => document.getElementById(id);
-let pw = sessionStorage.getItem('pw') || '';
-function say(t, err){ $('msg').textContent = t; $('msg').className = err ? 'err' : ''; }
-async function api(path, method='GET', body){
-  const r = await fetch('/api/'+path, { method,
-    headers: {'Content-Type':'application/json','x-panel-password':pw},
-    body: body ? JSON.stringify(body) : undefined });
-  const d = await r.json().catch(()=>({}));
-  if(!r.ok) throw new Error(d.error || 'Hata');
-  return d;
-}
-async function status(){
-  const s = await api('status');
-  $('dot').className = 'dot' + (s.active ? ' on' : '');
-  $('state').textContent = s.active ? 'Açık: ' + s.tag : 'Kapalı';
-  return s.active;
-}
-async function channels(){
-  try{
-    const list = await api('channels');
-    $('list').innerHTML = '';
-    list.forEach(c => {
-      const li = document.createElement('li');
-      li.innerHTML = '<span></span>';
-      li.firstChild.textContent = c.name;
-      const s = document.createElement('small'); s.textContent = c.type; li.firstChild.appendChild(s);
-      const b = document.createElement('button'); b.className='bad'; b.textContent='Sil';
-      b.onclick = async () => { if(!confirm(c.name+' silinsin mi?')) return;
-        try{ await api('channels/'+c.id,'DELETE'); say('Kanal silindi.'); channels(); }catch(e){ say(e.message,true); } };
-      li.appendChild(b); $('list').appendChild(li);
-    });
-  }catch(e){ $('list').innerHTML=''; }
-}
-async function enter(){
-  try{
-    const on = await status();
-    $('login').classList.add('hidden'); $('app').classList.remove('hidden');
-    sessionStorage.setItem('pw', pw); say('');
-    if(on) channels();
-  }catch(e){ say('Şifre yanlış.', true); }
-}
-$('loginBtn').onclick = () => { pw = $('pw').value; enter(); };
-$('startBtn').onclick = async () => { try{ say('Bot başlatılıyor...'); await api('bot/start','POST'); await status(); say('Bot açıldı.'); channels(); }catch(e){ say(e.message,true); } };
-$('stopBtn').onclick = async () => { try{ await api('bot/stop','POST'); await status(); $('list').innerHTML=''; say('Bot durduruldu.'); }catch(e){ say(e.message,true); } };
-$('addBtn').onclick = async () => {
-  try{ const d = await api('channels','POST',{name:$('chName').value,type:$('chType').value});
-    say('Kanal eklendi: '+d.name); $('chName').value=''; channels(); }catch(e){ say(e.message,true); } };
-$('refBtn').onclick = channels;
-if(pw) enter();
-</script>
+
+  <div id="fail" class="fail" hidden>
+    <p>Bu sayfa WebGL2 gerektiriyor ve tarayıcın bunu desteklemiyor. Chrome, Edge, Firefox veya güncel bir Safari ile aç.</p>
+  </div>
+
+  <noscript><div class="fail"><p>Bu sayfanın çalışması için JavaScript gerekiyor.</p></div></noscript>
+  <script src="heart.js"></script>
 </body>
 </html>

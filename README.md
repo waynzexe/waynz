@@ -1,17 +1,45 @@
-# Discord bot paneli
+# Dönen 3D Kalp
 
-## Önemli
-GitHub Pages bot çalıştıramaz (sadece statik site). Bot 24 saat açık bir sunucuda çalışmalı:
-Render, Railway, Koyeb veya kendi bilgisayarın/VPS. Bu proje site + botu tek yerden çalıştırır.
+29 dilde "seni seviyorum" yazan kelimelerden oluşan, canlı çalışan dönen 3D kalp.
+Sadece HTML + CSS + JavaScript (WebGL2). Kurulum, derleme, Python gerekmez.
 
-## Kurulum
-1. Discord Developer Portal > Applications > New Application > Bot > token'ı kopyala.
-   Bot sekmesinde "Message Content Intent" aç.
-2. OAuth2 > URL Generator: scope `bot`, izin `Manage Channels` (+ Send Messages). Linkle botu sunucuna ekle.
-3. Discord'da Geliştirici Modu'nu aç, sunucuya sağ tıkla > ID'yi kopyala (GUILD_ID).
-4. `.env.example` dosyasını `.env` yap, değerleri doldur.
-5. `npm install` sonra `npm start`, tarayıcıda http://localhost:3000
+## GitHub'a yükleme (Pages ile site açma)
 
-## Yayınlama (Render örneği)
-GitHub'a yükle > Render > New Web Service > repo'yu seç > Build: `npm install`, Start: `npm start`
-> Environment kısmına DISCORD_TOKEN, GUILD_ID, PANEL_PASSWORD ekle. Verdiği linkten paneli aç.
+1. Zip'i bilgisayarında **klasöre çıkar**.
+2. github.com'da **+ → New repository**, isim ver (ör. `kalp`), **Public** seç, **Create repository**.
+3. Açılan sayfada **uploading an existing file** bağlantısına tıkla.
+4. Klasörün **içindeki dosyaları** (`index.html`, `style.css`, `heart.js`, `README.md`) seçip sayfaya sürükle bırak. Klasörün kendisini değil, içindekileri.
+5. **Commit changes**.
+6. **Settings → Pages → Source: Deploy from a branch → Branch: main / (root) → Save**.
+7. 1-2 dakika sonra site açılır: `https://KULLANICIADIN.github.io/kalp/`
+
+## Önceki dosyaları silme / değiştirme
+
+- Aynı isimli dosyaları yüklersen üzerine yazılır (silmen gerekmez).
+- Silmek için: repoda dosyaya tıkla → sağ üstte **⋯ → Delete file** → **Commit changes**.
+- Hepsini silip sıfırdan başlamak istersen yeni repo açmak en kolayı.
+
+## Kullanım
+
+| Tuş / hareket | Ne yapar |
+| --- | --- |
+| Sürükle | Kalbi elinle döndürür |
+| Boşluk | Durdur / devam |
+| R | Animasyonu başa sarar |
+| F veya çift tıklama | Tam ekran |
+| H | Sol alttaki bilgi yazısını gizler / gösterir |
+
+## Özelleştirme
+
+`heart.js` dosyasının en üstündeki ayarlar Python dosyasındakilerle aynı isimde:
+
+- `USERNAME`: sol alttaki yazı (`''` yaparsan gizlenir)
+- `PHRASES`: dil listesi, istediğin cümleyi ekleyebilirsin
+- `PINK`, `NEON_GLOW`: renkler
+- `INTRO_SECONDS`, `LOOP_SECONDS`: giriş ve dönüş hızı
+- `GLOW`, `BRIGHTNESS`: parlaklık
+
+## Notlar
+
+- WebGL2 gerekir (Chrome, Edge, Firefox, Safari 15+). Yavaş cihazlarda çözünürlüğü otomatik düşürür.
+- Dillerin görünmesi için cihazda ilgili yazı tipleri olmalı (Windows, Mac, Android ve iOS'ta hazır gelir).
