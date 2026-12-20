@@ -8,8 +8,6 @@
 */
 
 /* ───────────────────────── Ayarlar ───────────────────────── */
-const USERNAME = 'diamondart.dev';   // sol alttaki yazı. Boş bırakırsan ('') gizlenir.
-
 const WIDTH = 1080, HEIGHT = 1920;   // Python'daki referans kare (9:16)
 const INTRO_SECONDS = 3.0;           // yazıların toplanma süresi
 const LOOP_SECONDS = 12.0;           // bir tam dönüş döngüsü
@@ -38,9 +36,9 @@ const TEXT_LAYERS = 2, LAYER_SINK = 0.05, LAYER_LIGHT = 0.42;
 const RIM_SPACING = 0.075, RIM_INSET = 0.02, RIM_SIZE = 0.8, RIM_LIGHT = 0.9;
 
 const SPARKLE_SIZE = 84, SPARKLE_BRIGHTNESS = 1.7, SPARKLE_RAY = 0.085;
-const PINK = [255, 170, 225];        // yazı rengi (karanlıktan bu renge doğru)
-const NEON_GLOW = [255, 120, 200];
-const STAR_COLOR = [255, 236, 248];
+const PINK = [120, 255, 165];        // yazı rengi (karanlıktan bu renge doğru) — yeşil
+const NEON_GLOW = [40, 235, 120];
+const STAR_COLOR = [228, 255, 238];
 const BRIGHTNESS = 1.25, GLOW = 0.8, GLOW_WIDE = 0.35;
 const MIN_FONT_PX = 6;
 
@@ -369,7 +367,6 @@ function buildAtlas() {
 
 /* ───────────────────────── WebGL ───────────────────────── */
 const canvas = document.getElementById('stage');
-const hudEl = document.getElementById('hud');
 const hintEl = document.getElementById('hint');
 const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
 
@@ -598,8 +595,6 @@ async function start() {
   let seconds = 0, paused = false, yawOffset = 0, yawVel = 0, dragging = false;
   if (params.has('t')) { seconds = parseFloat(params.get('t')) || 0; paused = true; }
   else if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { seconds = INTRO_SECONDS + 1; paused = true; }
-  if (params.get('hud') === '0') hudEl.hidden = true;
-  if (!USERNAME) hudEl.querySelector('.name').hidden = true; else hudEl.querySelector('.name').textContent = USERNAME;
 
   const order = new Uint32Array(heart.count);
   const depthKey = new Float32Array(heart.count);
@@ -752,16 +747,6 @@ async function start() {
     lastYawDeg = ((yaw * 180 / Math.PI) % 360 + 360) % 360;
   }
 
-  /* --- bilgi paneli (HUD) --- */
-  let hudAt = 0;
-  const hudRot = hudEl.querySelector('.rot'), hudLang = hudEl.querySelector('.lang');
-  function updateHud(now) {
-    if (hudEl.hidden || now - hudAt < 90) return;
-    hudAt = now;
-    hudRot.textContent = `rotation ${lastYawDeg.toFixed(2).padStart(6, '0')}°   glow ${String(Math.round(lastGlow * 100)).padStart(3, ' ')}%`;
-    hudLang.textContent = `languages ${PHRASES.length}   words ${shownWords.toLocaleString('en-US')}`;
-  }
-
   /* --- etkileşim --- */
   const hide = () => hintEl.classList.add('gone');
   setTimeout(hide, 8000);
@@ -792,7 +777,6 @@ async function start() {
     if (key === ' ') { paused = !paused; e.preventDefault(); hide(); }
     else if (key === 'r') { seconds = 0; yawOffset = 0; yawVel = 0; paused = false; }
     else if (key === 'f') toggleFullscreen();
-    else if (key === 'h') hudEl.hidden = !hudEl.hidden;
   });
 
   /* --- döngü --- */
@@ -806,7 +790,6 @@ async function start() {
     if (!paused) seconds += dt;
     if (!dragging) { yawOffset += yawVel * dt; yawVel *= Math.exp(-dt * 2.5); }
     render();
-    updateHud(now);
 
     // yavaş cihazlarda çözünürlüğü otomatik düşür
     ema += (Math.min(raw, 100) - ema) * 0.05; sinceChange++;

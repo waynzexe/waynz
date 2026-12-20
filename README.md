@@ -27,13 +27,19 @@ Sadece HTML + CSS + JavaScript (WebGL2). Kurulum, derleme, Python gerekmez.
 | Boşluk | Durdur / devam |
 | R | Animasyonu başa sarar |
 | F veya çift tıklama | Tam ekran |
-| H | Sol alttaki bilgi yazısını gizler / gösterir |
+
+## Müzik ekleme
+
+1. Şarkını (mp3) **`muzik.mp3`** adıyla `index.html`'in yanına koy. Yani reponun ana klasörüne, diğer dosyalarla aynı yere yükle.
+2. Hepsi bu. Siteyi açan kişi ilk tıkladığında/dokunduğunda müzik başlar. Sağ altta "müziği kapat" düğmesi çıkar (M tuşu da aynı işi görür).
+3. Dosya yoksa düğme görünmez, site müziksiz çalışır.
+
+Notlar: tarayıcılar sesi kullanıcı dokunmadan başlatmaya izin vermez, bu yüzden ilk dokunuş gerekir. GitHub web yüklemesinde dosya sınırı 25 MB; sayfa hızlı açılsın diye 3-5 MB civarı (ör. 128 kbps) tercih et. Yayınladığın şarkının izni sende olsun (kendi şarkın veya telifsiz müzik).
 
 ## Özelleştirme
 
 `heart.js` dosyasının en üstündeki ayarlar Python dosyasındakilerle aynı isimde:
 
-- `USERNAME`: sol alttaki yazı (`''` yaparsan gizlenir)
 - `PHRASES`: dil listesi, istediğin cümleyi ekleyebilirsin
 - `PINK`, `NEON_GLOW`: renkler
 - `INTRO_SECONDS`, `LOOP_SECONDS`: giriş ve dönüş hızı

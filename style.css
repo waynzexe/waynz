@@ -19,18 +19,6 @@ html, body {
 }
 #stage:active { cursor: grabbing; }
 
-.hud {
-  position: fixed;
-  left: max(env(safe-area-inset-left), clamp(14px, 3vmin, 40px));
-  bottom: max(env(safe-area-inset-bottom), clamp(14px, 3vmin, 40px));
-  font: clamp(11px, 1.5vmin, 15px) / 1.5 Consolas, "JetBrains Mono", "Courier New", "DejaVu Sans Mono", Menlo, monospace;
-  color: #bebebe;
-  pointer-events: none;
-}
-.hud div { white-space: pre; }
-.hud .dim { color: #828282; }
-.hud[hidden] { display: none; }
-
 .hint {
   position: fixed;
   top: max(env(safe-area-inset-top), 16px);
@@ -67,3 +55,19 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .hint { transition: none; }
 }
+
+.sound {
+  position: fixed;
+  right: max(env(safe-area-inset-right), clamp(14px, 3vmin, 40px));
+  bottom: max(env(safe-area-inset-bottom), clamp(14px, 3vmin, 40px));
+  padding: 8px 12px;
+  font: 13px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #a8a8a8;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid #3a3a3a;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sound:hover { color: #c8ffdc; border-color: #4f8a68; }
+.sound:focus-visible { outline: 2px solid #78ffa5; outline-offset: 2px; }
+.sound[hidden] { display: none; }

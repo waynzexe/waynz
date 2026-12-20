@@ -3,24 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Seni seviyorum — dönen 3D kalp</title>
+  <title>💚 senı sevıyorum</title>
   <meta name="description" content="Dünyanın 29 dilinde 'seni seviyorum' yazan kelimelerden oluşan, dönen 3D bir kalp.">
   <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="Seni seviyorum — dönen 3D kalp">
+  <meta property="og:title" content="💚 senı sevıyorum">
   <meta property="og:description" content="29 dilde 'seni seviyorum' kelimelerinden oluşan dönen 3D kalp.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%9A%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <canvas id="stage" role="img" aria-label="29 dilde 'seni seviyorum' yazan kelimelerden oluşan, kendi etrafında dönen pembe 3D kalp"></canvas>
 
-  <p id="hint" class="hint"><span class="fine">sürükle: döndür &nbsp; boşluk: durdur &nbsp; R: başa sar &nbsp; F: tam ekran &nbsp; H: bilgi</span><span class="coarse">sürükle: döndür &nbsp; çift dokun: tam ekran</span></p>
+  <p id="hint" class="hint"><span class="fine">sürükle: döndür &nbsp; boşluk: durdur &nbsp; R: başa sar &nbsp; F: tam ekran &nbsp; M: müzik</span><span class="coarse">sürükle: döndür &nbsp; çift dokun: tam ekran</span></p>
 
-  <div id="hud" class="hud" aria-hidden="true">
-    <div class="name"></div>
-    <div class="rot dim"></div>
-    <div class="lang dim"></div>
-  </div>
+  <audio id="music" src="muzik.mp3" loop preload="auto"></audio>
+  <button id="sound" class="sound" type="button" hidden>müziği aç</button>
 
   <div id="fail" class="fail" hidden>
     <p>Bu sayfa WebGL2 gerektiriyor ve tarayıcın bunu desteklemiyor. Chrome, Edge, Firefox veya güncel bir Safari ile aç.</p>
@@ -28,5 +25,6 @@
 
   <noscript><div class="fail"><p>Bu sayfanın çalışması için JavaScript gerekiyor.</p></div></noscript>
   <script src="heart.js"></script>
+  <script src="music.js"></script>
 </body>
 </html>
